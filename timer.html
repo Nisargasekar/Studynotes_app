@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Study Timer</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI';
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Glass UI */
+.timer-box {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+#display {
+    font-size: 3rem;
+    margin: 20px 0;
+}
+
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    width: 80px;
+    text-align: center;
+}
+
+button {
+    margin: 5px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: rgba(255,255,255,0.4);
+}
+</style>
+</head>
+
+<body>
+
+<div class="timer-box">
+
+    <h2>⏱ Study Timer</h2>
+
+    <!-- Input -->
+    <input type="number" id="minutes" placeholder="Min">
+
+    <!-- Display -->
+    <div id="display">00:00</div>
+
+    <!-- Controls -->
+    <button onclick="startTimer()">Start</button>
+    <button onclick="pauseTimer()">Pause</button>
+    <button onclick="resetTimer()">Reset</button>
+
+    <br><br>
+    <button onclick="window.location.href='index.html'">⬅ Back</button>
+
+</div>
+
+<script src="timer.js"></script>
+
+</body>
+</html>

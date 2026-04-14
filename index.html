@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Helper | Focus Mode</title>
+    <style>
+        /* Base Styling & Blue Gradient */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Glassmorphism Container */
+        .glass-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            margin-top: 50px;
+        }
+
+        h1 { font-size: 2.5rem; margin-bottom: 10px; letter-spacing: 2px; }
+        
+        /* Quote Styling */
+        #quote-box {
+            font-style: italic;
+            color: #d1d9e6;
+            margin: 20px 0;
+            min-height: 50px;
+            font-size: 1.1rem;
+        }
+
+        /* Navigation Grid */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .nav-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            border: 1px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px);
+            border: 1px solid white;
+        }
+
+        .nav-item span { display: block; font-size: 1.5rem; margin-bottom: 5px; }
+
+        footer { margin-top: auto; padding: 20px; font-size: 0.8rem; opacity: 0.7; }
+    </style>
+</head>
+<body>
+
+    <div class="glass-container">
+        <h1>STUDY HELPER 📚</h1>
+        
+        <div id="quote-box">
+            "Success is the sum of small efforts, repeated day in and day out."
+        </div>
+
+        <div class="nav-grid">
+           <div class="nav-item" onclick="window.location.href='todo.html'">
+        <span>📝</span> To-Do List
+    </div>
+        <div class="nav-item" onclick="window.location.href='calculator.html'">
+        <span>🔢</span> Calculator
+    </div>
+        <div class="nav-item" onclick="window.location.href='notes.html'">
+        <span>📓</span> Notes
+    </div>
+        <div class="nav-item" onclick="window.location.href='timer.html'">
+        <span>⏱️</span> Timer
+        </div>
+      </div>
+    </div>
+
+    <footer>© 2026 Study Helper | Stay Productive</footer>
+
+    <script>
+        const quotes = [
+            "Believe you can and you're halfway there.",
+            "Don't stop until you're proud.",
+            "Focus on being productive instead of busy.",
+            "The expert in anything was once a beginner."
+        ];
+
+        function changeQuote() {
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            document.getElementById('quote-box').innerText = `"${randomQuote}"`;
+        }
+
+        // Change quote every 10 seconds
+        setInterval(changeQuote, 10000);
+    </script>
+</body>
+</html>>

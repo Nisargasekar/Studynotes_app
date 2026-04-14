@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Scientific Calculator</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI';
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Glass Calculator */
+.calculator {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    width: 320px;
+}
+
+/* Display */
+#res {
+    width: 100%;
+    height: 60px;
+    border: none;
+    outline: none;
+    font-size: 1.5rem;
+    text-align: right;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+/* Buttons grid */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+button {
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: rgba(255,255,255,0.4);
+}
+
+/* Special buttons */
+.equal {
+    background: #00c6ff;
+    color: black;
+}
+
+.clear {
+    background: #ff4d4d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <input type="text" id="res" readonly>
+
+    <div class="buttons">
+
+        <!-- Scientific -->
+        <button onclick="add('Math.sin(')">sin</button>
+        <button onclick="add('Math.cos(')">cos</button>
+        <button onclick="add('Math.tan(')">tan</button>
+        <button onclick="add('Math.sqrt(')">√</button>
+        <button onclick="add('Math.log10(')">log</button>
+
+        <!-- Numbers -->
+        <button onclick="add('7')">7</button>
+        <button onclick="add('8')">8</button>
+        <button onclick="add('9')">9</button>
+        <button onclick="add('/')">÷</button>
+        <button class="clear" onclick="clearScreen()">C</button>
+
+        <button onclick="add('4')">4</button>
+        <button onclick="add('5')">5</button>
+        <button onclick="add('6')">6</button>
+        <button onclick="add('*')">×</button>
+        <button onclick="deleteLast()">⌫</button>
+
+        <button onclick="add('1')">1</button>
+        <button onclick="add('2')">2</button>
+        <button onclick="add('3')">3</button>
+        <button onclick="add('-')">−</button>
+        <button onclick="add('(')">(</button>
+
+        <button onclick="add('0')">0</button>
+        <button onclick="add('.')">.</button>
+        <button class="equal" onclick="calculateResult()">=</button>
+        <button onclick="add('+')">+</button>
+        <button onclick="add(')')">)</button>
+
+    </div>
+
+    <br>
+    <button onclick="window.location.href='index.html'">⬅ Back</button>
+</div>
+
+<script src="calculator.js"></script>
+
+</body>
+</html>
